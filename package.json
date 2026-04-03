@@ -1,0 +1,26 @@
+{
+  "name": "healthcare-system",
+  "version": "1.0.0",
+  "description": "Clinic Appointment System with AI Symptom Checker",
+  "main": "index.php",
+  "scripts": {
+    "dev": "browser-sync start --proxy \"localhost/HealthcareSystem\" --files \"**/*.php, **/*.css, **/*.js\" --no-notify --open",
+    "test-api": "curl -i http://localhost/HealthcareSystem/api/auth?action=me",
+    "lint": "npx eslint assets/js/app.js",
+    "format": "npx prettier --write assets/js/app.js assets/css/style.css"
+  },
+  "keywords": [
+    "healthcare",
+    "appointment",
+    "ai",
+    "clinic",
+    "php",
+    "spa"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT",
+  "devDependencies": {
+    "browser-sync": "^3.0.2",
+    "prettier": "^3.2.5"
+  }
+}

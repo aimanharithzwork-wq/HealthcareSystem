@@ -1,0 +1,29 @@
+# Deny from all
+# TEST: If you see the site, Apache is IGNORING this file.
+# If you see 403 Forbidden, Apache IS reading it.
+# UNCOMMENT below if you want to verify:
+# Deny from all
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /HealthcareSystem/
+
+# Remove trailing slashes
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ $1 [L,R=301]
+
+# 1. Handle actual files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# 2. Specific API routes (handle both trailing slashes and query strings)
+RewriteRule ^api/auth/?$ api/auth/index.php [L,QSA]
+RewriteRule ^api/appointments/?$ api/appointments/index.php [L,QSA]
+RewriteRule ^api/symptoms/?$ api/symptoms/index.php [L,QSA]
+RewriteRule ^api/dashboard/?$ api/dashboard/index.php [L,QSA]
+
+# 3. SPA Fallback
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/HealthcareSystem/api/
+RewriteRule ^ index.php [L]
